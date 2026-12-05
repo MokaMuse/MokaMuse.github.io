@@ -29,6 +29,12 @@
   .stat{flex:1 1 200px;background:var(--lav-soft);border-radius:14px;padding:14px 18px}
   .stat .label{font-size:.82rem;color:var(--muted)}
   .stat .value{font-size:1.3rem;font-weight:800}
+  .chart{margin-top:18px;background:linear-gradient(180deg,#fbfaff,#f4f0ff);border:1px solid #e6defa;border-radius:16px;padding:16px 14px 8px}
+  .chart-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between;padding:0 4px}
+  .chart-title{font-weight:800;color:var(--lav-deep)}
+  .chart-value{font-size:.9rem;color:var(--muted)}
+  .chart-value strong{font-size:1.15rem;color:var(--ink)}
+  .chart svg{display:block;width:100%;height:auto}
   table{width:100%;border-collapse:collapse;font-size:.93rem;margin-top:6px}
   th,td{padding:9px 8px;border-bottom:1px dashed #e6defa;text-align:right}
   th{color:var(--lav-deep);font-size:.85rem}
@@ -68,6 +74,29 @@
       <div class="stat"><div class="label">現在評価額（2026年12月5日時点）</div><div class="value">577,748円</div></div>
       <div class="stat"><div class="label">損益</div><div class="value">+33,577円（+6.17%）</div></div>
     </div>
+    <!-- 基準価額データ（運用開始時=10,000円）: 11/24 10000, 11/25 10005, 11/26 10228, 11/27 10290, 11/28 10550, 11/30 10552, 12/1 10635, 12/2 10655, 12/3 10651, 12/4 10615, 12/5 10617。更新時は台帳の日次評価額÷544,171×10,000で再計算し、点と線を引き直す -->
+    <div class="chart">
+      <div class="chart-head"><span class="chart-title">基準価額の推移</span><span class="chart-value">現在 <strong>10,617円</strong>（運用開始時 10,000円）</span></div>
+      <svg viewBox="0 0 680 248" role="img" aria-label="基準価額の推移グラフ。2026年11月24日の10,000円から12月5日の10,617円まで上昇">
+        <line x1="58" y1="64.7" x2="656" y2="64.7" stroke="#e6defa" stroke-dasharray="4 5"/>
+        <line x1="58" y1="128.7" x2="656" y2="128.7" stroke="#e6defa" stroke-dasharray="4 5"/>
+        <line x1="58" y1="192.7" x2="656" y2="192.7" stroke="#cfc2f2"/>
+        <text x="50" y="69" text-anchor="end" font-size="13" fill="#7a7294">10,600</text>
+        <text x="50" y="133" text-anchor="end" font-size="13" fill="#7a7294">10,300</text>
+        <text x="50" y="197" text-anchor="end" font-size="13" fill="#7a7294">10,000</text>
+        <path d="M58,192.7 L117.8,191.5 L177.6,144.1 L237.4,130.7 L297.2,75.4 L357,74.9 L416.8,57.1 L476.6,52.9 L536.4,53.7 L596.2,61.5 L656,61 L656,192.7 L58,192.7 Z" fill="rgba(143,118,214,.16)"/>
+        <polyline points="58,192.7 117.8,191.5 177.6,144.1 237.4,130.7 297.2,75.4 357,74.9 416.8,57.1 476.6,52.9 536.4,53.7 596.2,61.5 656,61" fill="none" stroke="#8f76d6" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <g fill="#fff" stroke="#8f76d6" stroke-width="2.5">
+          <circle cx="58" cy="192.7" r="4.5"/><circle cx="117.8" cy="191.5" r="4.5"/><circle cx="177.6" cy="144.1" r="4.5"/><circle cx="237.4" cy="130.7" r="4.5"/><circle cx="297.2" cy="75.4" r="4.5"/><circle cx="357" cy="74.9" r="4.5"/><circle cx="416.8" cy="57.1" r="4.5"/><circle cx="476.6" cy="52.9" r="4.5"/><circle cx="536.4" cy="53.7" r="4.5"/><circle cx="596.2" cy="61.5" r="4.5"/>
+        </g>
+        <circle cx="656" cy="61" r="6" fill="#d6455b" stroke="#fff" stroke-width="2.5"/>
+        <text x="656" y="38" text-anchor="end" font-size="15" font-weight="700" fill="#d6455b">10,617円</text>
+        <g font-size="13" fill="#7a7294" text-anchor="middle">
+          <text x="58" y="222">11/24</text><text x="237.4" y="222">11/27</text><text x="357" y="222">11/30</text><text x="476.6" y="222">12/2</text><text x="656" y="222">12/5</text>
+        </g>
+      </svg>
+    </div>
+    <p class="note">基準価額は、運用開始時の評価額を10,000円として換算したものです。日次報告の評価額をもとに、休場日などを除いて表示しています。</p>
     <p class="note">2026年12月5日時点の成績です。運用開始からの推移は、11月28日 +29,351円（+5.39%）、11月30日 +30,039円（+5.52%）、12月2日 +35,650円（+6.55%）、12月5日 +33,577円（+6.17%）。評価は価格と為替のみ（配当・手数料・税金は含みません）。基準価格は米国株が2026-11-23終値、日本株が2026-11-24終値、基準ドル円は159.524円（今回の評価に使ったドル円は160.706円）。成績は随時更新していきます。</p>
   </section>
 
